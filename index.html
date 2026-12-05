@@ -10,26 +10,31 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    body {
+    html, body {
       margin: 0;
-      background: #e9eceb;
+      padding: 0;
+      background: #f4f7f6;
+      color: #161817;
+    }
+
+    body {
       display: flex;
       justify-content: center;
       min-height: 100vh;
-      color: #161817;
     }
 
     .screen {
       width: 100%;
       max-width: 420px;
       min-height: 100vh;
-      background: linear-gradient(180deg, #f7f9f8 0%, #f1f5f3 100%);
-      padding: 28px 22px 32px;
+      background: linear-gradient(180deg, #f6f8f7 0%, #f1f5f4 100%);
+      padding: 40px 20px 28px;
       display: flex;
       flex-direction: column;
       position: relative;
     }
 
+    /* Top Toast Notification */
     .top-toast {
       position: fixed;
       top: 14px;
@@ -73,48 +78,50 @@
       to { transform: scaleX(0); }
     }
 
+    /* Headings */
     .hello-title {
-      margin: 0 0 8px;
+      margin: 0 0 10px;
       font-size: 27px;
       font-weight: 800;
-      color: #121413;
+      color: #181a19;
       letter-spacing: -0.3px;
     }
 
     .welcome-title {
-      margin: 0 0 32px;
+      margin: 0 0 28px;
       font-size: 27px;
       font-weight: 800;
-      color: #121413;
+      color: #181a19;
       letter-spacing: -0.4px;
     }
 
+    /* Soft Grey Filled Input Boxes (Matches Original Screenshot) */
     .field-group {
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .input-box {
       width: 100%;
-      height: 54px;
-      background: #ffffff;
-      border: 1.5px solid #e3e7e5;
+      height: 52px;
+      background: #ededee;
+      border: 1.5px solid transparent;
       border-radius: 10px;
       padding: 0 14px;
       display: flex;
       align-items: center;
       gap: 12px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .input-box.active-phone {
-      border-color: #159f82;
-      box-shadow: 0 0 0 2px rgba(21, 159, 130, 0.08);
+    .input-box:focus-within {
+      background: #ffffff;
+      border-color: #149e81;
     }
 
     .input-box svg.leading-icon {
       width: 21px;
       height: 21px;
-      color: #1e2220;
+      color: #1b1d1c;
       flex-shrink: 0;
     }
 
@@ -130,13 +137,13 @@
     }
 
     .input-box input::placeholder {
-      color: #9ba09e;
+      color: #9b9e9d;
       font-weight: 400;
     }
 
     .phone-counter {
       text-align: right;
-      font-size: 13px;
+      font-size: 12.5px;
       color: #c87474;
       margin-top: 6px;
       padding-right: 2px;
@@ -146,7 +153,7 @@
     .eye-btn {
       border: none;
       background: transparent;
-      color: #262928;
+      color: #1b1d1c;
       cursor: pointer;
       padding: 4px;
       display: inline-flex;
@@ -160,18 +167,18 @@
       height: 22px;
     }
 
+    /* Buttons */
     .login-btn {
       width: 100%;
-      height: 50px;
+      height: 48px;
       border: none;
-      border-radius: 11px;
+      border-radius: 10px;
       background: #149e81;
       color: #ffffff;
       font-size: 17px;
       font-weight: 600;
       cursor: pointer;
-      margin-top: 14px;
-      box-shadow: 0 4px 12px rgba(20, 158, 129, 0.22);
+      margin-top: 12px;
     }
 
     .login-btn:active {
@@ -180,15 +187,15 @@
 
     .register-btn {
       width: 100%;
-      height: 50px;
-      border: 1.5px solid #f0b6a8;
-      border-radius: 11px;
-      background: #f5f7f6;
+      height: 48px;
+      border: 1.2px solid #e6b8ac;
+      border-radius: 10px;
+      background: #eceeed;
       color: #202422;
       font-size: 17px;
       font-weight: 500;
       cursor: pointer;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
     .register-btn:active {
@@ -198,50 +205,35 @@
     .forgot-wrap {
       text-align: center;
       margin-top: 24px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .forgot-link {
-      color: #232625;
-      font-size: 15px;
+      color: #262928;
+      font-size: 14.5px;
       text-decoration: underline;
       text-underline-offset: 3px;
       font-weight: 500;
     }
 
+    /* Bottom WdPay Logo (Exact Match to Original) */
     .bottom-logo-wrap {
       margin-top: auto;
-      padding-top: 8px;
+      padding-top: 6px;
+      padding-bottom: 10px;
       display: flex;
       justify-content: center;
       align-items: center;
     }
 
-    .bottom-logo-card {
-      width: 122px;
-      height: 122px;
-      border-radius: 26px;
-      background: #149e81;
-      box-shadow: 0 0 24px rgba(20, 158, 129, 0.35);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .bottom-logo-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .wd-logo-svg {
+      width: 128px;
+      height: 128px;
       display: block;
+      filter: drop-shadow(0 6px 16px rgba(20, 158, 129, 0.18));
     }
 
-    .fallback-w {
-      width: 72px;
-      height: 72px;
-      display: none;
-    }
-
+    /* SMS Login Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -407,7 +399,7 @@
     <h2 class="welcome-title">Welcome to WdPay</h2>
 
     <div class="field-group">
-      <div class="input-box active-phone" id="phoneBox">
+      <div class="input-box" id="phoneBox">
         <svg class="leading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="6" y="2" width="12" height="20" rx="2" />
           <line x1="12" y1="18" x2="12.01" y2="18" />
@@ -453,21 +445,34 @@
       <a href="#" id="forgotLink" class="forgot-link">Forget the password?</a>
     </div>
 
-    <!-- Bottom W Logo Image (Update EXACT_UPLOADED_FILE_NAME with your repo's full filename) -->
+    <!-- Exact WdPay Vector Logo -->
     <div class="bottom-logo-wrap">
-      <div class="bottom-logo-card">
-        <img
-          id="wdpayLogo"
-          src="./EXACT_UPLOADED_FILE_NAME.jpg"
-          alt="WdPay"
-          class="bottom-logo-img"
-          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://raw.githubusercontent.com/aryankumar80030-boop/my-first-websiteiu/main/EXACT_UPLOADED_FILE_NAME.jpg';}else{this.style.display='none';document.getElementById('fallbackW').style.display='block';}"
-        />
-        <svg id="fallbackW" class="fallback-w" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M18 14V58C18 62.4183 21.5817 66 26 66C30.4183 66 34 62.4183 34 58V34" stroke="#ffffff" stroke-width="10" stroke-linecap="round" />
-          <path d="M46 14V58C46 62.4183 49.5817 66 54 66C58.4183 66 62 62.4183 62 58V34" stroke="#ffffff" stroke-width="10" stroke-linecap="round" />
-        </svg>
-      </div>
+      <svg class="wd-logo-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="WdPay">
+        <defs>
+          <filter id="wGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="4.5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <!-- Outer light-teal rim -->
+        <rect x="6" y="6" width="188" height="188" rx="44" fill="#63c7b2" />
+        <!-- Inner deep-teal square -->
+        <rect x="13" y="13" width="174" height="174" rx="38" fill="#139f85" />
+        <!-- Glowing white W emblem matching original proportions -->
+        <g filter="url(#wGlow)" fill="#ffffff">
+          <!-- Left outer vertical stem -->
+          <path d="M52 44 C52 39 56 35 61 35 C66 35 70 39 70 44 L70 144 C70 154 61 159 52 152 Z" />
+          <!-- Left inner arch & tall center-left pillar -->
+          <path d="M74 96 C74 88 80 83 88 83 C95 83 100 88 100 96 L100 148 C100 156 93 161 85 161 C78 161 74 156 74 148 Z" />
+          <!-- Right inner arch -->
+          <path d="M104 102 C104 94 110 89 117 89 C124 89 130 94 130 102 L130 148 C130 156 124 161 117 161 C110 161 104 156 104 148 Z" />
+          <!-- Right outer vertical stem -->
+          <path d="M134 44 C134 39 138 35 143 35 C148 35 152 39 152 44 L152 152 C143 159 134 154 134 144 Z" />
+        </g>
+      </svg>
     </div>
   </div>
 
@@ -683,4 +688,5 @@
   </script>
 </body>
 </html>
+
 
