@@ -24,13 +24,12 @@
       max-width: 420px;
       min-height: 100vh;
       background: linear-gradient(180deg, #f7f9f8 0%, #f1f5f3 100%);
-      padding: 46px 22px 32px;
+      padding: 28px 22px 32px;
       display: flex;
       flex-direction: column;
       position: relative;
     }
 
-    /* Top Toast Notification (matches screenshot 4) */
     .top-toast {
       position: fixed;
       top: 14px;
@@ -74,7 +73,6 @@
       to { transform: scaleX(0); }
     }
 
-    /* Headings */
     .hello-title {
       margin: 0 0 8px;
       font-size: 27px;
@@ -84,14 +82,13 @@
     }
 
     .welcome-title {
-      margin: 0 0 34px;
+      margin: 0 0 32px;
       font-size: 27px;
       font-weight: 800;
       color: #121413;
       letter-spacing: -0.4px;
     }
 
-    /* Input Fields */
     .field-group {
       margin-bottom: 22px;
     }
@@ -163,7 +160,6 @@
       height: 22px;
     }
 
-    /* Buttons */
     .login-btn {
       width: 100%;
       height: 50px;
@@ -174,7 +170,7 @@
       font-size: 17px;
       font-weight: 600;
       cursor: pointer;
-      margin-top: 16px;
+      margin-top: 14px;
       box-shadow: 0 4px 12px rgba(20, 158, 129, 0.22);
     }
 
@@ -201,8 +197,8 @@
 
     .forgot-wrap {
       text-align: center;
-      margin-top: 26px;
-      margin-bottom: 34px;
+      margin-top: 24px;
+      margin-bottom: 28px;
     }
 
     .forgot-link {
@@ -213,10 +209,9 @@
       font-weight: 500;
     }
 
-    /* Bottom Logo Image */
     .bottom-logo-wrap {
       margin-top: auto;
-      padding-top: 10px;
+      padding-top: 8px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -241,7 +236,12 @@
       display: block;
     }
 
-    /* SMS Login Modal */
+    .fallback-w {
+      width: 72px;
+      height: 72px;
+      display: none;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -453,16 +453,20 @@
       <a href="#" id="forgotLink" class="forgot-link">Forget the password?</a>
     </div>
 
-    <!-- Bottom Logo Image -->
+    <!-- Bottom W Logo Image (Update EXACT_UPLOADED_FILE_NAME with your repo's full filename) -->
     <div class="bottom-logo-wrap">
       <div class="bottom-logo-card">
         <img
           id="wdpayLogo"
-          src="./wdpay-logo.png"
+          src="./EXACT_UPLOADED_FILE_NAME.jpg"
           alt="WdPay"
           class="bottom-logo-img"
-          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://raw.githubusercontent.com/aryankumar80030-boop/my-first-websityyy/main/wdpay-logo.png';}else{this.style.display='none';}"
+          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://raw.githubusercontent.com/aryankumar80030-boop/my-first-websiteiu/main/EXACT_UPLOADED_FILE_NAME.jpg';}else{this.style.display='none';document.getElementById('fallbackW').style.display='block';}"
         />
+        <svg id="fallbackW" class="fallback-w" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 14V58C18 62.4183 21.5817 66 26 66C30.4183 66 34 62.4183 34 58V34" stroke="#ffffff" stroke-width="10" stroke-linecap="round" />
+          <path d="M46 14V58C46 62.4183 49.5817 66 54 66C58.4183 66 62 62.4183 62 58V34" stroke="#ffffff" stroke-width="10" stroke-linecap="round" />
+        </svg>
       </div>
     </div>
   </div>
@@ -549,7 +553,7 @@
     const confirmOtpBtn = document.getElementById("confirmOtpBtn");
     const topToast = document.getElementById("topToast");
 
-    const FIVE_MINUTES_SECONDS = 5 * 60; // 300 seconds = 05:00
+    const FIVE_MINUTES_SECONDS = 5 * 60;
     let timerInterval = null;
     let toastTimeout = null;
 
@@ -679,3 +683,4 @@
   </script>
 </body>
 </html>
+
